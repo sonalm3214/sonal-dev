@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sonal Singh | Portfolio</title>
+    <meta name="description" content="Final-year Computer Science Engineering student specializing in AI/ML, Python, and data-driven solutions.">
+    <meta name="keywords" content="Sonal Singh, Computer Science, AI, Machine Learning, Python, Portfolio">
+    
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/custom.css">
+    
+    <!-- Font Import -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid #1e293b;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        /* Typing animation */
+        .typing-animation {
+            overflow: hidden;
+            border-right: .15em solid #3b82f6;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #3b82f6; }
+        }
+        
+        /* Hover effects */
+        .hover-glow:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Dark theme toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #1e293b;
+            color: #e2e8f0;
+            border: 1px solid #334155;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .theme-toggle:hover {
+            background: #334155;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 antialiased leading-relaxed transition-all duration-300">
+
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        🌙
+    </button>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        ↑
+    </button>
+
+    <!-- Navigation (Mobile Menu) -->
+    <nav class="fixed top-0 left-0 right-0 bg-slate-950/80 backdrop-blur-md z-40 border-b border-slate-800" id="navbar" style="display: none;">
+        <div class="max-w-2xl mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-slate-100">Sonal Singh</a>
+            <div class="flex space-x-4 text-sm">
+                <a href="#experience" class="hover:text-slate-100 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-slate-100 transition-colors">Projects</a>
+                <a href="#education" class="hover:text-slate-100 transition-colors">Education</a>
+                <a href="#contact" class="hover:text-slate-100 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+
+        <!-- Header Section -->
+        <header class="mb-12 text-center sm:text-left animate-fade-in-up">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:space-x-6 mb-6">
+                <div class="mb-4 sm:mb-0">
+                    <img src="assets/images/profile.jpg" alt="Sonal Singh" 
+                         class="w-24 h-24 rounded-full mx-auto sm:mx-0 border-4 border-slate-700 hover-glow transition-all duration-300"
+                         onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMzM0MTU1Ii8+Cjx0ZXh0IHg9IjUwIiB5PSI1NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2UyZThmMCIgZm9udC1zaXplPSI0MCI+8J+RqeKAjfCfkrs8L3RleHQ+Cjwvc3ZnPgo='">
+                </div>
+                <div>
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-50 typing-animation">Sonal Singh</h1>
+                    <p class="mt-4 text-xl sm:text-2xl font-light text-slate-400">
+                        Final-year Computer Science Engineering student.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="mt-6 flex flex-wrap justify-center sm:justify-start gap-2 text-sm text-slate-400">
+                <span class="flex items-center space-x-1">
+                    <span>📍</span>
+                    <span>Bangalore, Karnataka, India</span>
+                </span>
+                <span>|</span>
+                <a href="tel:+919611853211" class="flex items-center space-x-1 hover:text-slate-200 transition-colors duration-200">
+                    <span>📱</span>
+                    <span>+91 96118 53211</span>
+                </a>
+                <span>|</span>
+                <a href="mailto:sonalsingh3214@gmail.com" class="flex items-center space-x-1 hover:text-slate-200 transition-colors duration-200">
+                    <span>✉️</span>
+                    <span>sonalsingh3214@gmail.com</span>
+                </a>
+            </div>
+            
+            <div class="mt-4 flex justify-center sm:justify-start space-x-4">
+                <a href="https://linkedin.com/in/sonalsingha0935b252" target="_blank" 
+                   class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-all duration-300 hover-glow">
+                    <span class="mr-2">💼</span>
+                    LinkedIn
+                </a>
+                <a href="https://github.com/sonalm3214" target="_blank" 
+                   class="inline-flex items-center px-4 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-all duration-300 hover-glow">
+                    <span class="mr-2">🐙</span>
+                    GitHub
+                </a>
+                <button onclick="downloadResume()" 
+                        class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-all duration-300 hover-glow">
+                    <span class="mr-2">📄</span>
+                    Resume
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Section -->
+        <main class="space-y-16">
+
+            <!-- Professional Summary -->
+            <section class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">👨‍💼</span>
+                    Professional Summary
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover-glow transition-all duration-300">
+                    <p class="text-base text-slate-300 leading-relaxed">
+                        Final-year Computer Science Engineering student (CGPA: 8.6/10) skilled in Python, SQL, and REST API development. Hands-on experience with machine learning (ML), Flask web apps, and data-driven solutions through internships and academic projects. Proven ability to design, debug, and deploy scalable applications in Agile environments. Strong GitHub portfolio showcasing automation, ML models, and backend projects.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Technical Skills -->
+            <section class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">🛠️</span>
+                    Technical Skills
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                    <div class="flex flex-wrap gap-2 text-sm">
+                        <span class="px-3 py-2 bg-blue-600/20 text-blue-300 border border-blue-600/30 rounded-full hover:bg-blue-600/30 transition-all cursor-pointer">Python</span>
+                        <span class="px-3 py-2 bg-green-600/20 text-green-300 border border-green-600/30 rounded-full hover:bg-green-600/30 transition-all cursor-pointer">SQL</span>
+                        <span class="px-3 py-2 bg-purple-600/20 text-purple-300 border border-purple-600/30 rounded-full hover:bg-purple-600/30 transition-all cursor-pointer">Flask</span>
+                        <span class="px-3 py-2 bg-orange-600/20 text-orange-300 border border-orange-600/30 rounded-full hover:bg-orange-600/30 transition-all cursor-pointer">TensorFlow</span>
+                        <span class="px-3 py-2 bg-red-600/20 text-red-300 border border-red-600/30 rounded-full hover:bg-red-600/30 transition-all cursor-pointer">Keras</span>
+                        <span class="px-3 py-2 bg-cyan-600/20 text-cyan-300 border border-cyan-600/30 rounded-full hover:bg-cyan-600/30 transition-all cursor-pointer">OpenCV</span>
+                        <span class="px-3 py-2 bg-yellow-600/20 text-yellow-300 border border-yellow-600/30 rounded-full hover:bg-yellow-600/30 transition-all cursor-pointer">scikit-learn</span>
+                        <span class="px-3 py-2 bg-indigo-600/20 text-indigo-300 border border-indigo-600/30 rounded-full hover:bg-indigo-600/30 transition-all cursor-pointer">Git/GitHub</span>
+                        <span class="px-3 py-2 bg-pink-600/20 text-pink-300 border border-pink-600/30 rounded-full hover:bg-pink-600/30 transition-all cursor-pointer">MySQL</span>
+                        <span class="px-3 py-2 bg-teal-600/20 text-teal-300 border border-teal-600/30 rounded-full hover:bg-teal-600/30 transition-all cursor-pointer">REST APIs</span>
+                        <span class="px-3 py-2 bg-violet-600/20 text-violet-300 border border-violet-600/30 rounded-full hover:bg-violet-600/30 transition-all cursor-pointer">NLP</span>
+                        <span class="px-3 py-2 bg-emerald-600/20 text-emerald-300 border border-emerald-600/30 rounded-full hover:bg-emerald-600/30 transition-all cursor-pointer">Machine Learning</span>
+                        <span class="px-3 py-2 bg-rose-600/20 text-rose-300 border border-rose-600/30 rounded-full hover:bg-rose-600/30 transition-all cursor-pointer">Data Analysis</span>
+                        <span class="px-3 py-2 bg-amber-600/20 text-amber-300 border border-amber-600/30 rounded-full hover:bg-amber-600/30 transition-all cursor-pointer">Agile</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Professional Experience -->
+            <section id="experience" class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">💼</span>
+                    Professional Experience
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover-glow transition-all duration-300">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                        <h3 class="text-xl font-semibold text-slate-100">Software Engineer Intern</h3>
+                        <span class="text-sm font-medium text-blue-400">Jan 2025 – Mar 2025</span>
+                    </div>
+                    <p class="text-slate-300 font-medium mb-2">TechSaksham (AICTE Internship Program), Bangalore, India</p>
+                    <ul class="list-disc list-inside mt-4 text-slate-400 space-y-2">
+                        <li>Developed data analytics solution for resume screening using <span class="text-blue-300 font-medium">machine learning and NLP</span></li>
+                        <li>Analyzed patterns in candidate data to match job descriptions, improving screening accuracy</li>
+                        <li>Utilized <span class="text-green-300 font-medium">Python and SQL</span> for data analysis and model training with scikit-learn</li>
+                        <li><span class="text-yellow-300 font-medium">Reduced manual processing time by 60%</span> through automated data workflows</li>
+                        <li>Worked independently and collaboratively in Agile team framework</li>
+                        <li>Created documentation for knowledge sharing and presented findings to stakeholders</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">🚀</span>
+                    Featured Projects
+                </h2>
+                <div class="space-y-6">
+                    <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover-glow transition-all duration-300 hover:border-blue-500/50">
+                        <a href="https://github.com/sonalm3214" target="_blank" class="group block">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-3">
+                                <h3 class="text-xl font-semibold text-slate-100 group-hover:text-blue-300 transition-colors duration-200 flex items-center">
+                                    <span class="mr-2">🤖</span>
+                                    AI-Powered Resume Screening and Analysis
+                                </h3>
+                                <span class="text-sm font-medium text-slate-500 group-hover:text-blue-400 transition-colors duration-200 flex items-center mt-2 sm:mt-0">
+                                    <span class="mr-1">🔗</span>
+                                    GitHub
+                                </span>
+                            </div>
+                            <p class="text-slate-400 group-hover:text-slate-300 transition-colors duration-200 leading-relaxed">
+                                Developed an AI-powered resume screening system using <span class="text-blue-300 font-medium">TF-IDF and BERT</span> for efficient candidate shortlisting. Enhanced recruitment accuracy and speed by automating resume parsing and relevance scoring aligned with job descriptions.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-2 py-1 bg-blue-600/20 text-blue-300 text-xs rounded">TF-IDF</span>
+                                <span class="px-2 py-1 bg-green-600/20 text-green-300 text-xs rounded">BERT</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded">NLP</span>
+                                <span class="px-2 py-1 bg-orange-600/20 text-orange-300 text-xs rounded">Python</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover-glow transition-all duration-300 hover:border-green-500/50">
+                        <a href="https://github.com/sonalm3214" target="_blank" class="group block">
+                            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-3">
+                                <h3 class="text-xl font-semibold text-slate-100 group-hover:text-green-300 transition-colors duration-200 flex items-center">
+                                    <span class="mr-2">🔍</span>
+                                    Image Forgery Detection System
+                                </h3>
+                                <span class="text-sm font-medium text-slate-500 group-hover:text-green-400 transition-colors duration-200 flex items-center mt-2 sm:mt-0">
+                                    <span class="mr-1">🔗</span>
+                                    GitHub
+                                </span>
+                            </div>
+                            <p class="text-slate-400 group-hover:text-slate-300 transition-colors duration-200 leading-relaxed">
+                                Designed a <span class="text-green-300 font-medium">CNN model (TensorFlow, Keras)</span> to detect manipulated images with high accuracy. Integrated OpenCV preprocessing and deployed the system using a Flask-based REST API.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-3">
+                                <span class="px-2 py-1 bg-red-600/20 text-red-300 text-xs rounded">TensorFlow</span>
+                                <span class="px-2 py-1 bg-yellow-600/20 text-yellow-300 text-xs rounded">Keras</span>
+                                <span class="px-2 py-1 bg-cyan-600/20 text-cyan-300 text-xs rounded">OpenCV</span>
+                                <span class="px-2 py-1 bg-purple-600/20 text-purple-300 text-xs rounded">Flask</span>
+                                <span class="px-2 py-1 bg-indigo-600/20 text-indigo-300 text-xs rounded">CNN</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">🎓</span>
+                    Education
+                </h2>
+                <div class="space-y-4">
+                    <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800 hover-glow transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                            <h3 class="text-xl font-semibold text-slate-100">Bachelor of Engineering – Computer Science</h3>
+                            <span class="text-sm font-medium text-blue-400">Expected: 2026</span>
+                        </div>
+                        <p class="text-slate-300 font-medium">City Engineering College, Bangalore</p>
+                        <p class="text-slate-400 mt-1">
+                            <span class="text-green-400 font-semibold">CGPA: 8.6/10</span>
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                        <h3 class="text-xl font-semibold text-slate-100 mb-2">Pre-University Education</h3>
+                        <p class="text-slate-300 font-medium">BMS College for Women, Bangalore</p>
+                        <p class="text-slate-400 mt-1">
+                            <span class="text-blue-400 font-semibold">Percentage: 81%</span>
+                        </p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Certifications -->
+            <section class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">📜</span>
+                    Certifications
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">🤖</span>
+                            <div>
+                                <span class="font-semibold text-slate-200">Artificial Intelligence & Machine Learning Training</span>
+                                <span class="text-slate-400"> — Infosys Springboard</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-400">🗄️</span>
+                            <div>
+                                <span class="font-semibold text-slate-200">Database Management Systems</span>
+                                <span class="text-slate-400"> — Infosys Springboard</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Achievements & Participation -->
+            <section class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">🏆</span>
+                    Achievements & Participation
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-yellow-400">🥇</span>
+                            <span><span class="font-semibold text-yellow-300">Winner</span>, Debugging Contest</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">🌐</span>
+                            <span><span class="font-semibold text-blue-300">Participant</span>, Google DevFest 2022</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-green-400">🎤</span>
+                            <span><span class="font-semibold text-green-300">Presenter</span>, College Science Exhibition</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-purple-400">💡</span>
+                            <span><span class="font-semibold text-purple-300">Participant</span>, Ideathon</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Volunteer Experience -->
+            <section class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">🤝</span>
+                    Volunteer Experience
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-baseline mb-2">
+                        <h3 class="text-xl font-semibold text-slate-100">Volunteer</h3>
+                        <span class="text-sm font-medium text-green-400">Feb 2025 – Present</span>
+                    </div>
+                    <p class="text-slate-300 font-medium mb-2">Youth for Seva NGO, Bangalore</p>
+                    <ul class="list-disc list-inside mt-4 text-slate-400 space-y-1">
+                        <li>Organize and lead community outreach programs</li>
+                        <li>Conduct educational and skill-building workshops for underprivileged youth</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="animate-fade-in-up">
+                <h2 class="text-2xl font-semibold text-slate-100 mb-4 flex items-center">
+                    <span class="mr-2">📬</span>
+                    Get In Touch
+                </h2>
+                <div class="bg-slate-900/50 p-6 rounded-xl border border-slate-800">
+                    <p class="text-slate-400 mb-6">
+                        I'm always open to discussing new opportunities, collaborations, or just having a chat about technology and innovation.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <a href="mailto:sonalsingh3214@gmail.com" class="flex items-center justify-center p-4 bg-red-600/20 border border-red-600/
